@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>L'Artisanale — FastFood</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#1A1A1A"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <script>
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    }
+  </script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ══ HOME ══ -->
+  <div class="screen screen-home active" id="screenHome">
+
+    <!-- Topbar accueil -->
+    <div class="home-hero-bar">
+      <button class="nav-back" onclick="window.location.href='splash.html'" style="background:none;border:none;cursor:pointer;color:var(--brand);display:flex;align-items:center;flex-shrink:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="hero-bar-avatar">
+        <div class="hero-avatar-ring">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+            <circle cx="20" cy="20" r="20" fill="#E8E0F0"/>
+            <circle cx="20" cy="16" r="7" fill="#C4A8E0"/>
+            <ellipse cx="20" cy="34" rx="12" ry="8" fill="#C4A8E0"/>
+          </svg>
+        </div>
+        <div class="hero-bar-info">
+          <span class="hero-bar-hello">Bonjour 👋</span>
+          <span class="hero-bar-name">Bienvenue !</span>
+        </div>
+      </div>
+      <button class="hero-bar-bell" onclick="showScreen('screenCart')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+    </div>
+
+    <!-- Banner accueil -->
+    <div class="banner-section" style="padding-top:100px">
+      <div class="banner-track" id="homeBannerTrack">
+        <div class="banner banner-1">
+          <div class="banner-text">
+            <div class="banner-eyebrow">Spécialité du jour</div>
+            <div class="banner-headline">Nos Burgers<br>du Moment</div>
+            <div class="banner-sub">Viande fraîche · Pain maison</div>
+            <button class="banner-cta" onclick="goToProductsCat('burgers')">Commander →</button>
+          </div>
+          <div class="banner-illo">
+            <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="18" r="4" fill="#E89BAA" opacity=".7"/>
+              <circle cx="108" cy="35" r="2.5" fill="#FFB800" opacity=".8"/>
+              <ellipse cx="62" cy="52" rx="34" ry="22" fill="#D4A574"/>
+              <ellipse cx="62" cy="44" rx="30" ry="18" fill="#E8B888"/>
+              <ellipse cx="52" cy="40" rx="4" ry="2.5" fill="#C8956A" transform="rotate(-20 52 40)"/>
+              <ellipse cx="66" cy="36" rx="4" ry="2.5" fill="#C8956A" transform="rotate(10 66 36)"/>
+              <ellipse cx="76" cy="44" rx="3.5" ry="2" fill="#C8956A" transform="rotate(-10 76 44)"/>
+              <rect x="30" y="65" width="64" height="10" rx="2" fill="#FFD54F"/>
+              <path d="M30 68 L24 74 L30 75 Z" fill="#FFD54F"/>
+              <path d="M94 68 L100 74 L94 75 Z" fill="#FFD54F"/>
+              <path d="M28 72 Q40 66 52 72 Q64 78 76 72 Q88 66 96 72" stroke="#66BB6A" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="62" cy="82" rx="30" ry="6" fill="#EF5350"/>
+              <rect x="28" y="88" width="68" height="14" rx="7" fill="#6D4C41"/>
+              <ellipse cx="62" cy="88" rx="34" ry="5" fill="#795548"/>
+              <ellipse cx="62" cy="107" rx="34" ry="10" fill="#D4A574"/>
+              <ellipse cx="62" cy="112" rx="34" ry="6" fill="#E8B888"/>
+              <circle cx="52" cy="46" r="4" fill="white"/><circle cx="72" cy="46" r="4" fill="white"/>
+              <circle cx="53" cy="47" r="2.2" fill="#333"/><circle cx="73" cy="47" r="2.2" fill="#333"/>
+              <ellipse cx="44" cy="52" rx="5" ry="3" fill="#F48FB1" opacity=".6"/>
+              <ellipse cx="80" cy="52" rx="5" ry="3" fill="#F48FB1" opacity=".6"/>
+              <path d="M54 56 Q62 63 70 56" stroke="#333" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M30 74 Q18 68 15 58 Q14 52 20 52" stroke="#D4A574" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <path d="M96 74 Q108 68 110 60 Q111 52 104 50" stroke="#D4A574" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <circle cx="105" cy="48" r="6" fill="#FFCCBC"/>
+              <rect x="102" y="42" width="6" height="8" rx="3" fill="#FFCCBC"/>
+            </svg>
+          </div>
+        </div>
+        <div class="banner banner-2">
+          <div class="banner-text">
+            <div class="banner-eyebrow">Nouveau cette semaine</div>
+            <div class="banner-headline">Tacos &<br>Naans</div>
+            <div class="banner-sub">Sauce fromagère incluse</div>
+            <button class="banner-cta" onclick="goToProductsCat('tacos')">Découvrir →</button>
+          </div>
+          <div class="banner-illo">
+            <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="95" cy="20" r="5" fill="#C8A8F0" opacity=".7"/>
+              <ellipse cx="60" cy="90" rx="46" ry="30" fill="#F5C87A"/>
+              <ellipse cx="60" cy="82" rx="42" ry="26" fill="#F0E0B0"/>
+              <path d="M18 82 Q35 65 60 68 Q85 65 102 82" stroke="#E8B060" stroke-width="3" fill="none"/>
+              <ellipse cx="45" cy="78" rx="10" ry="7" fill="#EF5350" opacity=".85"/>
+              <ellipse cx="62" cy="74" rx="9" ry="6" fill="#66BB6A" opacity=".85"/>
+              <ellipse cx="78" cy="78" rx="9" ry="6" fill="#FFD54F" opacity=".9"/>
+              <circle cx="42" cy="85" r="4" fill="#FF8A65" opacity=".7"/>
+              <ellipse cx="60" cy="115" rx="44" ry="8" fill="#C8956A" opacity=".3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="banner banner-3">
+          <div class="banner-text">
+            <div class="banner-eyebrow">À toute heure</div>
+            <div class="banner-headline">Pizzas &<br>Chicken</div>
+            <div class="banner-sub">Base tomate ou crème fraîche</div>
+            <button class="banner-cta" onclick="goToProductsCat('pizzas')">Voir la carte →</button>
+          </div>
+          <div class="banner-illo">
+            <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="98" cy="18" r="4" fill="#FFB800" opacity=".7"/>
+              <path d="M60 30 L108 110 L12 110 Z" fill="#F5C042"/>
+              <path d="M60 38 L100 105 L20 105 Z" fill="#EF5350" opacity=".9"/>
+              <circle cx="55" cy="75" r="7" fill="#8D6E63"/>
+              <circle cx="72" cy="90" r="6" fill="#8D6E63"/>
+              <circle cx="45" cy="88" r="5" fill="#8D6E63"/>
+              <circle cx="48" cy="68" r="3" fill="#AED581"/>
+              <circle cx="75" cy="72" r="3" fill="#AED581"/>
+              <ellipse cx="60" cy="118" rx="46" ry="7" fill="#C8956A" opacity=".2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="dots" id="homeBannerDots">
+        <div class="dot active" data-i="0"></div>
+        <div class="dot" data-i="1"></div>
+        <div class="dot" data-i="2"></div>
+      </div>
+    </div>
+
+    <!-- Cartes catégories showcase -->
+    <div class="section-header" style="margin-top:18px">
+      <span class="section-title">Explorer</span>
+    </div>
+    <div class="showcase-list">
+      <div class="showcase-card" onclick="goToProductsCat('burgers')">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&q=80" alt="Burgers" class="showcase-photo"/>
+        <div class="showcase-overlay">
+          <span class="showcase-name">Burgers</span>
+          <div class="showcase-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+      <div class="showcase-card" onclick="goToProductsCat('pizzas')">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&q=80" alt="Pizzas" class="showcase-photo"/>
+        <div class="showcase-overlay">
+          <span class="showcase-name">Pizzas</span>
+          <div class="showcase-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+      <div class="showcase-card" onclick="goToProductsCat('tacos')">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=300&q=80" alt="Tacos" class="showcase-photo"/>
+        <div class="showcase-overlay">
+          <span class="showcase-name">Tacos</span>
+          <div class="showcase-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+      <div class="showcase-card" onclick="goToProductsCat('naans')">
+        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=300&q=80" alt="Naans" class="showcase-photo"/>
+        <div class="showcase-overlay">
+          <span class="showcase-name">Naans</span>
+          <div class="showcase-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pourquoi nous choisir -->
+    <div class="section-header" style="margin-top:28px">
+      <span class="section-title">Pourquoi nous choisir</span>
+    </div>
+    <div class="why-list">
+      <div class="why-row">
+        <div class="why-card why-card-sm">
+          <div class="why-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E8650A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+          </div>
+          <p class="why-title">100% Frais</p>
+          <p class="why-desc">Pain maison</p>
+        </div>
+        <div class="why-card why-card-sm">
+          <div class="why-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E91E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <p class="why-title">Fait maison</p>
+          <p class="why-desc">Avec passion</p>
+        </div>
+      </div>
+      <div class="why-card why-card-wide">
+        <div class="why-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3F51B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <p class="why-title">+1000 clients</p>
+        <p class="why-desc">Fidèles depuis 2018</p>
+      </div>
+    </div>
+
+    <!-- Avis clients -->
+    <div class="section-header" style="margin-top:28px">
+      <span class="section-title">Avis clients</span>
+    </div>
+    <div class="reviews-carousel">
+      <div class="reviews-track" id="reviewsTrack">
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar">YB</div>
+            <div>
+              <p class="review-name">Yacine B.</p>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <p class="review-text">Le meilleur burger d'Alger, le pain maison fait vraiment la différence. Je commande toutes les semaines !</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar">SM</div>
+            <div>
+              <p class="review-name">Sara M.</p>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <p class="review-text">La pizza L'Artisanale est incroyable, le mélange boursin et poulet fumé c'est une tuerie. Livraison ultra rapide.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar">KA</div>
+            <div>
+              <p class="review-name">Karim A.</p>
+              <div class="review-stars">★★★★☆</div>
+            </div>
+          </div>
+          <p class="review-text">Les tacos sont généreux et la sauce fromagère est délicieuse. Je recommande le Double Beef Raclette.</p>
+        </div>
+      </div>
+      <div class="reviews-dots" id="reviewsDots">
+        <div class="dot active" data-i="0"></div>
+        <div class="dot" data-i="1"></div>
+        <div class="dot" data-i="2"></div>
+      </div>
+    </div>
+
+    <!-- Location section -->
+    <div class="location-section">
+      <div class="section-header" style="margin-top:0;margin-bottom:14px">
+        <span class="section-title">Nous trouver</span>
+      </div>
+      <div class="map-card">
+        <div class="map-visual">
+          <svg viewBox="0 0 354 160" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <rect width="354" height="160" fill="#EDE8F8"/>
+            <rect x="0" y="68" width="354" height="7" fill="#fff" opacity=".65"/>
+            <rect x="0" y="108" width="354" height="5" fill="#fff" opacity=".45"/>
+            <rect x="78" y="0" width="6" height="160" fill="#fff" opacity=".55"/>
+            <rect x="178" y="0" width="5" height="160" fill="#fff" opacity=".45"/>
+            <rect x="268" y="0" width="5" height="160" fill="#fff" opacity=".35"/>
+            <rect x="88" y="8" width="82" height="56" rx="8" fill="#D4C8E8" opacity=".75"/>
+            <rect x="88" y="78" width="82" height="26" rx="6" fill="#D4C8E8" opacity=".55"/>
+            <rect x="184" y="8" width="76" height="56" rx="8" fill="#C8D8F0" opacity=".65"/>
+            <rect x="184" y="78" width="76" height="26" rx="6" fill="#C8D8F0" opacity=".45"/>
+            <rect x="8" y="8" width="66" height="56" rx="8" fill="#F0D8E8" opacity=".55"/>
+            <rect x="278" y="8" width="66" height="56" rx="8" fill="#D8F0D8" opacity=".55"/>
+            <circle cx="177" cy="70" r="20" fill="#1A1A1A" opacity=".12"/>
+            <circle cx="177" cy="62" r="14" fill="#1A1A1A"/>
+            <circle cx="177" cy="62" r="7" fill="white"/>
+            <circle cx="177" cy="62" r="3.5" fill="#1A1A1A"/>
+          </svg>
+        </div>
+        <div class="map-info">
+          <div class="map-row"><span class="map-ico">📍</span><div><p class="map-lbl">Adresse</p><p class="map-val">Route des Chwayin, Draria 16000, Alger</p></div></div>
+          <div class="map-row"><span class="map-ico">🕐</span><div><p class="map-lbl">Horaires</p><p class="map-val">11h30–14h30 · 18h30–22h00</p><p class="map-note">Fermé Jeu & Ven matin</p></div></div>
+          <div class="map-row"><span class="map-ico">📞</span><div><p class="map-lbl">Téléphone</p><p class="map-val">07 82 77 75 6x</p></div></div>
+          <a class="map-dir-btn" href="https://maps.google.com/?q=Draria+Alger" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="15" height="15"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Itinéraire
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+      <div class="footer-brand">
+        <span class="footer-name">L'Artisanale</span>
+        <span class="footer-sub">FastFood · Draria, Alger</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Menu</a>
+        <span>·</span>
+        <a href="#" class="footer-link">À propos</a>
+        <span>·</span>
+        <a href="#" class="footer-link">Contact</a>
+      </div>
+      <a href="https://instagram.com/lartisanal_fastfood" target="_blank" class="footer-insta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        @lartisanal_fastfood
+      </a>
+      <p class="footer-copy">© 2026 L'Artisanale FastFood</p>
+    </footer>
+
+    <div style="height:72px"></div>
+  </div>
+
+  <!-- ══ DETAIL ══ -->
+  <div class="screen screen-detail" id="screenDetail">
+    <nav class="detail-nav">
+      <button class="nav-back" onclick="showScreen('screenHome')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="icon-btn" onclick="showScreen('screenCart')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="detailBadge" style="display:none">0</span>
+      </button>
+    </nav>
+    <div class="detail-hero">
+      <div class="detail-hero-bg" id="detailHeroBg"></div>
+      <div class="detail-emoji" id="detailEmoji">🍔</div>
+      <div class="detail-stepper">
+        <button class="step-btn" id="decBtn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <span class="step-val" id="stepVal">1</span>
+        <button class="step-btn" id="incBtn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      </div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-title-row">
+        <h1 class="detail-title" id="detailTitle">Beef Burger</h1>
+        <button class="heart-btn" id="heartBtn">
+          <svg viewBox="0 0 24 24" stroke-width="1.8" width="26" height="26"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="detail-price-row">
+        <div class="detail-price" id="detailPrice">800 DA</div>
+        <div class="detail-meta">
+          <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="13" height="13"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>15–20 min</span>
+          <span class="meta-chip star"><svg viewBox="0 0 24 24" fill="#FFB800" width="13" height="13"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>4.8</span>
+        </div>
+      </div>
+      <div class="size-selector" id="sizeSelector" style="display:none">
+        <p class="size-title">Taille</p>
+        <div class="size-btns">
+          <button class="size-btn active" data-size="L" id="sizeBtnL">L</button>
+          <button class="size-btn" data-size="XL" id="sizeBtnXL">XL</button>
+        </div>
+        <p class="size-price-note" id="sizePriceNote"></p>
+      </div>
+      <p class="detail-desc" id="detailDesc">Burger artisanal avec pain maison, viande fraîche et garnitures savoureuses.</p>
+      <p class="detail-section-title">Dans la même catégorie</p>
+      <div class="related-scroll" id="relatedScroll"></div>
+    </div>
+    <div class="detail-bar">
+      <div class="total-block">
+        <span class="total-label">Total</span>
+        <span class="total-val" id="totalVal">800 DA</span>
+      </div>
+      <button class="add-cart-btn" id="addCartBtn">Ajouter au panier</button>
+    </div>
+  </div>
+
+  <!-- ══ CART ══ -->
+  <div class="screen screen-cart" id="screenCart">
+    <nav class="detail-nav">
+      <button class="nav-back" onclick="showScreen('screenHome')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <h2 class="nav-title">Mon Panier</h2>
+      <button class="clear-btn" id="clearCartBtn">Vider</button>
+    </nav>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-bar">
+      <div class="cart-total-row"><span>Total commande</span><span class="cart-total-val" id="cartTotalVal">0 DA</span></div>
+      <button class="whatsapp-btn" id="whatsappBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Commander via WhatsApp
+      </button>
+    </div>
+    <div style="height:72px"></div>
+  </div>
+
+  <!-- ══ FULL MENU ══ -->
+  <div class="screen screen-menu" id="screenMenu">
+
+    <!-- STICKY HEADER du menu -->
+    <div class="sticky-header">
+      <header class="home-topbar">
+        <div class="topbar-left">
+          <div class="avatar-badge">LA</div>
+          <div class="topbar-info">
+            <span class="topbar-location">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="11" height="11"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+              Draria, Alger
+            </span>
+            <span class="topbar-name">Notre Carte</span>
+          </div>
+        </div>
+        <button class="icon-btn" onclick="showScreen('screenCart')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="menuBadge" style="display:none">0</span>
+        </button>
+      </header>
+      <div class="search-wrap">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#AAAAAA" stroke-width="1.8" stroke-linecap="round" width="20" height="20"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Burgers, tacos, pizzas…" id="menuSearchInput"/>
+          <button class="search-filter-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          </button>
+        </div>
+      </div>
+    </div><!-- /sticky-header -->
+
+    <!-- Banner carousel — entre header et contenu -->
+    <div class="banner-section" style="padding:8px var(--pad) 0">
+        <div class="banner-track" id="bannerTrack">
+          <div class="banner banner-1">
+            <div class="banner-text">
+              <div class="banner-eyebrow">Spécialité du jour</div>
+              <div class="banner-headline">Nos Burgers<br>du Moment</div>
+              <div class="banner-sub">Viande fraîche · Pain maison</div>
+              <button class="banner-cta" onclick="goToProductsCat('burgers')">Commander →</button>
+            </div>
+            <div class="banner-illo">
+              <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="18" r="4" fill="#E89BAA" opacity=".7"/>
+                <circle cx="108" cy="35" r="2.5" fill="#FFB800" opacity=".8"/>
+                <circle cx="90" cy="10" r="2" fill="#C8A8F0" opacity=".9"/>
+                <ellipse cx="62" cy="52" rx="34" ry="22" fill="#D4A574"/>
+                <ellipse cx="62" cy="44" rx="30" ry="18" fill="#E8B888"/>
+                <ellipse cx="52" cy="40" rx="4" ry="2.5" fill="#C8956A" transform="rotate(-20 52 40)"/>
+                <ellipse cx="66" cy="36" rx="4" ry="2.5" fill="#C8956A" transform="rotate(10 66 36)"/>
+                <ellipse cx="76" cy="44" rx="3.5" ry="2" fill="#C8956A" transform="rotate(-10 76 44)"/>
+                <rect x="30" y="65" width="64" height="10" rx="2" fill="#FFD54F"/>
+                <path d="M30 68 L24 74 L30 75 Z" fill="#FFD54F"/>
+                <path d="M94 68 L100 74 L94 75 Z" fill="#FFD54F"/>
+                <path d="M28 72 Q40 66 52 72 Q64 78 76 72 Q88 66 96 72" stroke="#66BB6A" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <ellipse cx="62" cy="82" rx="30" ry="6" fill="#EF5350"/>
+                <rect x="28" y="88" width="68" height="14" rx="7" fill="#6D4C41"/>
+                <ellipse cx="62" cy="88" rx="34" ry="5" fill="#795548"/>
+                <ellipse cx="62" cy="107" rx="34" ry="10" fill="#D4A574"/>
+                <ellipse cx="62" cy="112" rx="34" ry="6" fill="#E8B888"/>
+                <circle cx="52" cy="46" r="4" fill="white"/><circle cx="72" cy="46" r="4" fill="white"/>
+                <circle cx="53" cy="47" r="2.2" fill="#333"/><circle cx="73" cy="47" r="2.2" fill="#333"/>
+                <ellipse cx="44" cy="52" rx="5" ry="3" fill="#F48FB1" opacity=".6"/>
+                <ellipse cx="80" cy="52" rx="5" ry="3" fill="#F48FB1" opacity=".6"/>
+                <path d="M54 56 Q62 63 70 56" stroke="#333" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M30 74 Q18 68 15 58 Q14 52 20 52" stroke="#D4A574" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <path d="M96 74 Q108 68 110 60 Q111 52 104 50" stroke="#D4A574" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <circle cx="105" cy="48" r="6" fill="#FFCCBC"/>
+                <rect x="102" y="42" width="6" height="8" rx="3" fill="#FFCCBC"/>
+              </svg>
+            </div>
+          </div>
+          <div class="banner banner-2">
+            <div class="banner-text">
+              <div class="banner-eyebrow">Nouveau cette semaine</div>
+              <div class="banner-headline">Tacos &<br>Naans</div>
+              <div class="banner-sub">Sauce fromagère incluse</div>
+              <button class="banner-cta" onclick="goToProductsCat('tacos')">Découvrir →</button>
+            </div>
+            <div class="banner-illo">
+              <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="95" cy="20" r="5" fill="#C8A8F0" opacity=".7"/>
+                <ellipse cx="60" cy="90" rx="46" ry="30" fill="#F5C87A"/>
+                <ellipse cx="60" cy="82" rx="42" ry="26" fill="#F0E0B0"/>
+                <path d="M18 82 Q35 65 60 68 Q85 65 102 82" stroke="#E8B060" stroke-width="3" fill="none"/>
+                <ellipse cx="45" cy="78" rx="10" ry="7" fill="#EF5350" opacity=".85"/>
+                <ellipse cx="62" cy="74" rx="9" ry="6" fill="#66BB6A" opacity=".85"/>
+                <ellipse cx="78" cy="78" rx="9" ry="6" fill="#FFD54F" opacity=".9"/>
+                <circle cx="42" cy="85" r="4" fill="#FF8A65" opacity=".7"/>
+                <ellipse cx="60" cy="115" rx="44" ry="8" fill="#C8956A" opacity=".3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="banner banner-3">
+            <div class="banner-text">
+              <div class="banner-eyebrow">À toute heure</div>
+              <div class="banner-headline">Pizzas &<br>Chicken</div>
+              <div class="banner-sub">Base tomate ou crème fraîche</div>
+              <button class="banner-cta" onclick="goToProductsCat('pizzas')">Voir la carte →</button>
+            </div>
+            <div class="banner-illo">
+              <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="98" cy="18" r="4" fill="#FFB800" opacity=".7"/>
+                <path d="M60 30 L108 110 L12 110 Z" fill="#F5C042"/>
+                <path d="M60 38 L100 105 L20 105 Z" fill="#EF5350" opacity=".9"/>
+                <circle cx="55" cy="75" r="7" fill="#8D6E63"/>
+                <circle cx="72" cy="90" r="6" fill="#8D6E63"/>
+                <circle cx="45" cy="88" r="5" fill="#8D6E63"/>
+                <circle cx="48" cy="68" r="3" fill="#AED581"/>
+                <circle cx="75" cy="72" r="3" fill="#AED581"/>
+                <ellipse cx="60" cy="118" rx="46" ry="7" fill="#C8956A" opacity=".2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="dots" id="bannerDots">
+          <div class="dot active" data-i="0"></div>
+          <div class="dot" data-i="1"></div>
+          <div class="dot" data-i="2"></div>
+        </div>
+    </div>
+
+    <div class="menu-body" id="menuBody">
+
+      <!-- Categories -->
+      <div class="section-header" style="margin-top:0;margin-bottom:12px">
+        <span class="section-title">Catégories</span>
+      </div>
+      <div class="cat-scroll" id="catScroll">
+        <div class="cat-chip selected" data-cat="burgers">
+          <div class="cat-emoji" style="--ico-bg:#FFE4CC">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 8h16M4 12h16M4 16h16" stroke="#E8650A" stroke-width="2.2" stroke-linecap="round"/><path d="M5 8C5 5.8 8.1 4 12 4s7 1.8 7 4" stroke="#E8650A" stroke-width="2.2" stroke-linecap="round"/><path d="M19 16c0 2.2-3.1 4-7 4s-7-1.8-7-4" stroke="#E8650A" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="cat-label">Burgers</span>
+        </div>
+        <div class="cat-chip" data-cat="chickens">
+          <div class="cat-emoji" style="--ico-bg:#FFF0CC">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 3c-2.5 0-4 1.5-4 4v4c0 2.8 2.2 5 5 5h1c2.8 0 5-2.2 5-5V7c0-2.5-1.5-4-4-4h-3z" fill="#F5A800" opacity=".25"/><path d="M12 3c-2.5 0-4 1.5-4 4v4c0 2.8 2.2 5 5 5h1c2.8 0 5-2.2 5-5V7c0-2.5-1.5-4-4-4h-3z" stroke="#F5A800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16v4M14 16v4M8 20h8" stroke="#F5A800" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="8" r="1.2" fill="#F5A800"/></svg>
+          </div>
+          <span class="cat-label">Chicken</span>
+        </div>
+        <div class="cat-chip" data-cat="tacos">
+          <div class="cat-emoji" style="--ico-bg:#E8F5E9">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 14C4 9 7.6 5 12 5s8 4 8 9" stroke="#2E7D32" stroke-width="2.2" stroke-linecap="round"/><path d="M4 14c0 3 3.6 5 8 5s8-2 8-5" stroke="#2E7D32" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.5" fill="#2E7D32"/><circle cx="14" cy="11" r="1.5" fill="#2E7D32"/><circle cx="12" cy="15" r="1.2" fill="#2E7D32"/></svg>
+          </div>
+          <span class="cat-label">Tacos</span>
+        </div>
+        <div class="cat-chip" data-cat="naans">
+          <div class="cat-emoji" style="--ico-bg:#FFF3E0">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M5 12c0-4 2.8-8 7-8s7 4 7 8-2.8 6-7 6-7-2-7-6z" fill="#FB8C00" opacity=".2"/><path d="M5 12c0-4 2.8-8 7-8s7 4 7 8-2.8 6-7 6-7-2-7-6z" stroke="#FB8C00" stroke-width="2" stroke-linecap="round"/><path d="M9 11c1 2 4 3 6 2" stroke="#FB8C00" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <span class="cat-label">Naans</span>
+        </div>
+        <div class="cat-chip" data-cat="pizzas">
+          <div class="cat-emoji" style="--ico-bg:#FCE4EC">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 3L3 21h18L12 3z" fill="#E91E63" opacity=".15"/><path d="M12 3L3 21h18L12 3z" stroke="#E91E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="14" r="1.4" fill="#E91E63"/><circle cx="9" cy="17" r="1.1" fill="#E91E63"/><circle cx="15" cy="17" r="1.1" fill="#E91E63"/></svg>
+          </div>
+          <span class="cat-label">Pizzas</span>
+        </div>
+        <div class="cat-chip" data-cat="desserts">
+          <div class="cat-emoji" style="--ico-bg:#F3E5F5">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M7 17h10v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-2z" fill="#9C27B0" opacity=".25"/><path d="M7 17h10v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-2z" stroke="#9C27B0" stroke-width="1.8"/><path d="M5 17c0-4 3-7 7-7s7 3 7 7" stroke="#9C27B0" stroke-width="2" stroke-linecap="round"/><path d="M12 10V5" stroke="#9C27B0" stroke-width="2" stroke-linecap="round"/><path d="M9 5h6" stroke="#9C27B0" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="cat-label">Desserts</span>
+        </div>
+        <div class="cat-chip" data-cat="promos">
+          <div class="cat-emoji" style="--ico-bg:#E8EAF6">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="#3F51B5" opacity=".2"/><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#3F51B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#3F51B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="cat-label">Promos</span>
+        </div>
+      </div>
+
+      <!-- Notre Carte -->
+      <div class="section-header" style="margin-top:26px">
+        <span class="section-title">Notre Carte</span>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- Nos Signatures -->
+      <div class="section-header" style="margin-top:26px">
+        <span class="section-title">Nos Signatures</span>
+      </div>
+      <div class="signatures-scroll" id="signaturesScroll"></div>
+
+      <div style="height:90px"></div>
+    </div>
+  </div>
+
+  <!-- ══ NOTRE CARTE (page dédiée) ══ -->
+  <div class="screen screen-products" id="screenProducts">
+
+    <div class="sticky-header">
+      <header class="home-topbar">
+        <div class="topbar-left">
+          <button class="nav-back" onclick="showScreen('screenHome')" style="background:none;border:none;cursor:pointer;color:var(--brand);display:flex;align-items:center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="topbar-info">
+            <span class="topbar-location">Notre sélection</span>
+            <span class="topbar-name">Notre Carte</span>
+          </div>
+        </div>
+        <button class="icon-btn" onclick="showScreen('screenCart')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="productsBadge" style="display:none">0</span>
+        </button>
+      </header>
+      <div class="search-wrap">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#AAAAAA" stroke-width="1.8" stroke-linecap="round" width="20" height="20"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Rechercher un plat…" id="productsSearchInput"/>
+          <button class="search-filter-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="products-page-body">
+
+      <div class="section-header" style="margin-top:0;margin-bottom:12px">
+        <span class="section-title">Catégories</span>
+      </div>
+      <div class="cat-scroll" id="productsCatScroll">
+        <div class="cat-chip selected" data-cat="burgers"><div class="cat-emoji" style="--ico-bg:#FFE4CC"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 8h16M4 12h16M4 16h16" stroke="#E8650A" stroke-width="2.2" stroke-linecap="round"/><path d="M5 8C5 5.8 8.1 4 12 4s7 1.8 7 4" stroke="#E8650A" stroke-width="2.2" stroke-linecap="round"/><path d="M19 16c0 2.2-3.1 4-7 4s-7-1.8-7-4" stroke="#E8650A" stroke-width="2.2" stroke-linecap="round"/></svg></div><span class="cat-label">Burgers</span></div>
+        <div class="cat-chip" data-cat="chickens"><div class="cat-emoji" style="--ico-bg:#FFF0CC"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 3c-2.5 0-4 1.5-4 4v4c0 2.8 2.2 5 5 5h1c2.8 0 5-2.2 5-5V7c0-2.5-1.5-4-4-4h-3z" fill="#F5A800" opacity=".25"/><path d="M12 3c-2.5 0-4 1.5-4 4v4c0 2.8 2.2 5 5 5h1c2.8 0 5-2.2 5-5V7c0-2.5-1.5-4-4-4h-3z" stroke="#F5A800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16v4M14 16v4M8 20h8" stroke="#F5A800" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="8" r="1.2" fill="#F5A800"/></svg></div><span class="cat-label">Chicken</span></div>
+        <div class="cat-chip" data-cat="tacos"><div class="cat-emoji" style="--ico-bg:#E8F5E9"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 14C4 9 7.6 5 12 5s8 4 8 9" stroke="#2E7D32" stroke-width="2.2" stroke-linecap="round"/><path d="M4 14c0 3 3.6 5 8 5s8-2 8-5" stroke="#2E7D32" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.5" fill="#2E7D32"/><circle cx="14" cy="11" r="1.5" fill="#2E7D32"/><circle cx="12" cy="15" r="1.2" fill="#2E7D32"/></svg></div><span class="cat-label">Tacos</span></div>
+        <div class="cat-chip" data-cat="naans"><div class="cat-emoji" style="--ico-bg:#FFF3E0"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M5 12c0-4 2.8-8 7-8s7 4 7 8-2.8 6-7 6-7-2-7-6z" fill="#FB8C00" opacity=".2"/><path d="M5 12c0-4 2.8-8 7-8s7 4 7 8-2.8 6-7 6-7-2-7-6z" stroke="#FB8C00" stroke-width="2" stroke-linecap="round"/><path d="M9 11c1 2 4 3 6 2" stroke="#FB8C00" stroke-width="1.8" stroke-linecap="round"/></svg></div><span class="cat-label">Naans</span></div>
+        <div class="cat-chip" data-cat="pizzas"><div class="cat-emoji" style="--ico-bg:#FCE4EC"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 3L3 21h18L12 3z" fill="#E91E63" opacity=".15"/><path d="M12 3L3 21h18L12 3z" stroke="#E91E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="14" r="1.4" fill="#E91E63"/><circle cx="9" cy="17" r="1.1" fill="#E91E63"/><circle cx="15" cy="17" r="1.1" fill="#E91E63"/></svg></div><span class="cat-label">Pizzas</span></div>
+        <div class="cat-chip" data-cat="desserts"><div class="cat-emoji" style="--ico-bg:#F3E5F5"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M7 17h10v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-2z" fill="#9C27B0" opacity=".25"/><path d="M7 17h10v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-2z" stroke="#9C27B0" stroke-width="1.8"/><path d="M5 17c0-4 3-7 7-7s7 3 7 7" stroke="#9C27B0" stroke-width="2" stroke-linecap="round"/><path d="M12 10V5" stroke="#9C27B0" stroke-width="2" stroke-linecap="round"/><path d="M9 5h6" stroke="#9C27B0" stroke-width="2" stroke-linecap="round"/></svg></div><span class="cat-label">Desserts</span></div>
+        <div class="cat-chip" data-cat="promos"><div class="cat-emoji" style="--ico-bg:#E8EAF6"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="#3F51B5" opacity=".2"/><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#3F51B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#3F51B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cat-label">Promos</span></div>
+      </div>
+
+      <div class="section-header" style="margin-top:24px">
+        <span class="section-title">Notre Carte</span>
+      </div>
+      <div class="products-grid" id="productsPageGrid"></div>
+
+      <div style="height:90px"></div>
+    </div>
+  </div>
+
+  <!-- ══ BOTTOM NAV ══ -->
+  <nav class="bottom-nav hidden" id="bottomNav">
+    <button class="bnav-btn active" id="bnavHome" onclick="bottomNavGo('screenHome','bnavHome')">
+      <div class="bnav-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+    </button>
+    <button class="bnav-btn" id="bnavMenu" onclick="window.location.href='products.html'">
+      <div class="bnav-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="11" y2="18"/></svg>
+      </div>
+    </button>
+  </nav>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
